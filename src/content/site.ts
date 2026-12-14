@@ -240,6 +240,10 @@ export const skillGroups = [
   },
 ];
 
+export const certifications = [
+  { name: "Microsoft Certified: Azure AI Apps and Agents Developer Associate", exam: "AI-103", year: "2026" },
+];
+
 export const education = {
   degree: "B.E. Computer Engineering",
   school: "Gujarat Technological University",

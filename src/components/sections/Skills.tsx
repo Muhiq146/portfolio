@@ -1,6 +1,6 @@
 import Reveal from "@/components/Reveal";
 import { Container, SectionHeading } from "@/components/ui";
-import { education, skillGroups } from "@/content/site";
+import { certifications, education, skillGroups } from "@/content/site";
 
 export default function Skills() {
   return (
@@ -20,6 +20,11 @@ export default function Skills() {
             <span className="font-serif italic text-ink">Education.</span> {education.degree},{" "}
             {education.school}, {education.period}.
           </p>
+          {certifications.map((c) => (
+            <p key={c.name} className="mt-2 text-muted">
+              <span className="font-serif italic text-ink">Certified.</span> {c.name} ({c.exam}), {c.year}.
+            </p>
+          ))}
         </Reveal>
       </Container>
     </section>
