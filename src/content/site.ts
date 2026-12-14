@@ -126,7 +126,7 @@ export const featuredProjects: Project[] = [
     company: "Moon Technolabs",
     summary:
       "A car rental platform with separate apps for the admin, car owners and drivers.",
-    did: "Led frontend work on the admin and car owner web apps, and added Firebase chat across all three apps.",
+    did: "Led frontend work on the admin and car owner web apps, added Firebase chat across all three apps, and oversaw the iOS and Android driver app.",
     stack: ["React", "Redux", "Firebase"],
   },
 ];
