@@ -51,18 +51,32 @@ export const capabilities = [
   {
     id: "health",
     title: "Healthcare features",
-    body: "Things for doctors and patients: a chat before the appointment, a review screen where doctors see suggested tests and can send referral letters, medical image models, and connecting to EHR systems.",
-    stack: ["Azure Health Data", "DICOM", "Medical imaging models", "React"],
+    body: "Things for doctors and patients: a voice or chat interview before the appointment, a review screen where doctors approve AI-drafted notes, medical image models, and writing records to EHR systems (openEHR, FHIR). I also tracked down why approved notes were silently never reaching the health record, and led a security fix-up that closed every high-severity finding while taking the backend from 181 to 363 tests.",
+    stack: ["openEHR", "FHIR R4", "Azure Speech", "Medical imaging models", "React"],
   },
   {
     id: "code",
     title: "Codebase analysis",
-    body: "A tool where AI agents go through a codebase and report on its architecture, security issues and outdated dependencies, with steps to upgrade them. It can also write docs for the project.",
-    stack: ["Multi-agent", "CVE scanning", "Python", "React"],
+    body: "A tool where 16 AI agents go through a codebase and report on its architecture, security, cost and outdated dependencies, then upgrade versions and prepare cloud migrations. I built a knowledge base of breaking changes and cloud equivalents so the agents stop guessing from memory: automated upgrade checks went from 0 of 5 to 5 of 5 on Python and 6 of 28 to 26 of 28 on Spring Boot, using 16-20% fewer tokens.",
+    stack: ["Multi-agent", "PostgreSQL", "Python", "AWS CloudFormation", "Terraform"],
+  },
+  {
+    id: "evals",
+    title: "Testing what the AI produces",
+    body: "LLM output needs checking like any other code. I built an LLM-as-judge loop that scores each agent's work and re-runs it once with feedback. It got 19 of 20 right where off-the-shelf evaluators got 10-11, and ran about 7x faster. For cloud infrastructure, where a wrong guess breaks a deploy, I swapped AI-designed templates for generated, deploy-tested ones.",
+    stack: ["LLM-as-judge", "Azure AI Foundry", "Langfuse", "pytest"],
+  },
+  {
+    id: "devtools",
+    title: "AI coding assistant",
+    body: "A VS Code extension with Ask, Edit and Agent modes. I added 27 built-in skills that get picked automatically per message (cutting the prompt by more than half), guided multi-step workflows for features and bug fixes, and support for running local models through 5 different runtimes.",
+    stack: ["VS Code API", "LiteLLM", "Ollama", "TypeScript", "FastAPI"],
   },
 ];
 
 export const platformSkills = [
+  "Security reviews & fixes",
+  "LLM tracing (Langfuse)",
   "Keycloak SSO",
   "Azure Functions & Blob",
   "Redis task queues",
@@ -177,9 +191,10 @@ export const experience = [
     role: "Software Engineer",
     period: "May 2025 - Present",
     points: [
-      "Working on voice AI products for healthcare, sales, hiring and e-commerce, on both the frontend (React) and the backend (FastAPI, LiveKit agents).",
-      "Built multi-agent flows, document search with RAG, and real-time audio streaming.",
-      "Also set up Keycloak login, file storage on Azure, background jobs and logging.",
+      "Working on AI products for healthcare, hiring, sales, e-commerce and developer tools, on both the frontend (React) and the backend (FastAPI, LiveKit agents).",
+      "Look after reliability and security for an AI voice interview platform used across the company: voice calls that survive network drops, AI feedback that no longer leaks scores (143 of 252 evaluations down to 0), and 25 new security tests.",
+      "Built a knowledge base and an LLM-as-judge loop that made a 16-agent code modernization tool far more accurate, and skills, workflows and local-model support for an AI coding assistant.",
+      "Built AI sales and support agents (CRM, lead scoring, pipeline forecast, tickets, website chat) in 3 days with 219 tests, plus multi-agent flows, RAG search and access control elsewhere.",
     ],
   },
   {
